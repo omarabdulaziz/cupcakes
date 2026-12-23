@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pistachio Rose Cupcake</title>
+<meta name="claude:search" content="A one-page shop for a pistachio rose cupcake. Visitors pick a box size and quantity, see the total, and write up an order to copy. Bold raspberry and pistachio colors with a drawn cupcake.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dce8c4;--ink:#3b1426;--berry:#b8285a;--card:#fff8fa;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#22301c;--ink:#fbe9ef;--berry:#ff86ac;--card:#33202a;--on:#2a0d18}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#22301c;--ink:#fbe9ef;--berry:#ff86ac;--card:#33202a;--on:#2a0d18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Fraunces,Georgia,serif}
+main{max-width:60rem;margin:auto;padding:2rem 1.25rem;display:grid;gap:3rem}
+h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;margin:0 0 1rem;font-weight:800}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2rem;align-items:center}
+.cake{width:15rem;height:18rem;position:relative;margin:auto}
+.cake i{position:absolute;left:50%;translate:-50% 0;border-radius:50%;background:#e8628c}
+.a{width:15rem;height:5.5rem;top:7rem}.b{width:11.5rem;height:5rem;top:4.2rem;filter:brightness(1.08)}.c{width:7.5rem;height:4.5rem;top:1.8rem;filter:brightness(1.16)}
+.cake .n{width:1rem;height:1.5rem;background:#6d8f2f;top:.8rem}
+.cake b{position:absolute;bottom:0;left:1.5rem;width:12rem;height:7.5rem;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:repeating-linear-gradient(90deg,#8a4b2d 0 12px,#a8623c 12px 24px)}
+a.btn,button{font:800 1.05rem Fraunces,Georgia,serif;background:var(--berry);color:var(--on);border:0;border-radius:2rem;padding:.8rem 1.6rem;text-decoration:none;cursor:pointer;display:inline-block}
+section.order{background:var(--card);border-radius:1.5rem;padding:1.75rem}
+h2{margin:0 0 1rem;font-size:2rem}
+label{display:block;margin-bottom:1rem}
+input,select,textarea{display:block;width:100%;font:inherit;padding:.6rem;border:2px solid var(--ink);border-radius:.6rem;background:transparent;color:inherit}
+option{background:var(--card)}
+#out{white-space:pre-wrap;margin-top:1rem}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<div>
+<h1>Pistachio Rose Cupcake</h1>
+<p>We make one cupcake. It’s a soft pistachio sponge with a swirl of rose buttercream and a whole pistachio on top.</p>
+<p><strong>$4.50 each</strong></p>
+<a class="btn" href="#order">Order cupcakes</a>
+</div>
+<div class="cake" role="img" aria-label="Cupcake with pink rose frosting and a pistachio on top"><b></b><i class="a"></i><i class="b"></i><i class="c"></i><i class="n"></i></div>
+</div>
+
+<div>
+<h2>What’s inside</h2>
+<p>Ground pistachios, butter, eggs, flour, sugar, milk and rose water. Contains nuts, dairy, eggs and gluten.</p>
+</div>
+
+<section class="order" id="order">
+<h2>Your order</h2>
+<label>Box size<select id="box"><option value="1|4.5">Single cupcake ($4.50)</option><option value="6|24">Box of 6 ($24)</option><option value="12|45">Box of 12 ($45)</option></select></label>
+<label>How many of these?<input id="qty" type="number" min="1" max="20" value="1"></label>
+<label>Your name<input id="name" autocomplete="name"></label>
+<label>Pickup date<input id="date" type="date"></label>
+<p><strong id="total"></strong></p>
+<button id="go" type="button">Write my order</button>
+<div id="out" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const[n,p]=$('box').value.split('|').map(Number);const q=Math.min(20,Math.max(1,Math.floor(+$('qty').value)||1));const t='$'+(p*q).toFixed(2);$('total').textContent=`${n*q} cupcake${n*q>1?'s':''}, total ${t}`;return{c:n*q,t}}
+$('box').onchange=$('qty').oninput=()=>{calc();$('out').textContent=''};
+$('go').onclick=()=>{const o=calc(),n=$('name').value.trim(),d=$('date').value;
+$('out').textContent=n&&d?`Copy this and send it to the bakery. It has not been sent yet.\n\nPistachio Rose order\nName: ${n}\nCupcakes: ${o.c}\nTotal: ${o.t}\nPickup: ${d}`:'Add your name and a pickup date, then try again.'};
+calc();
+</script>
+</body>
+</html>
